@@ -4,7 +4,7 @@ import BookButton from "./BookButton.astro";
 import Icon from "./Icon.astro";
 ---
 
-<div class="sticky-cta" data-sticky-cta inert>
+<div class="sticky-cta" data-sticky-cta data-visible="true">
   <BookButton class="btn btn-primary sticky-cta-btn">
     <Icon name="calendar-blank" size={32} class="sticky-cta-icon" />
     <span>Reservar</span>
@@ -16,21 +16,5 @@ import Icon from "./Icon.astro";
 </div>
 
 <script>
-  const bar = document.querySelector<HTMLElement>("[data-sticky-cta]");
-  const hero = document.querySelector("#inicio");
-
-  function setVisible(visible: boolean) {
-    if (!bar) return;
-    bar.dataset.visible = String(visible);
-    bar.inert = !visible;
-  }
-
-  if (bar && hero) {
-    document.body.classList.add("has-sticky");
-    // Visible solo cuando el hero ya no está en pantalla (DESIGN.md CTAs móviles).
-    const observer = new IntersectionObserver(([entry]) => {
-      setVisible(!entry.isIntersecting);
-    });
-    observer.observe(hero);
-  }
+  document.body.classList.add("has-sticky");
 </script>

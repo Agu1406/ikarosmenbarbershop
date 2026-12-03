@@ -229,12 +229,15 @@ test.describe("teclado", () => {
     await expect(toggle).toBeFocused();
   });
 
-  test("con el hero a la vista la barra sticky no es tabulable", async ({ page }, testInfo) => {
+  test("con el hero a la vista la barra sticky sigue visible y tabulable", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "movil", "Solo móvil");
     await page.goto("/");
     await page.locator("#inicio").scrollIntoViewIfNeeded();
     const sticky = page.locator("[data-sticky-cta]");
-    await expect(sticky).not.toHaveAttribute("data-visible", "true");
-    await expect(sticky).toHaveAttribute("inert", "");
+    await expect(sticky).toHaveAttribute("data-visible", "true");
+    await expect(sticky).not.toHaveAttribute("inert");
+    await expect(sticky).toBeVisible();
+    await expect(sticky.getByRole("link", { name: /Reservar/i })).toBeVisible();
+    await expect(sticky.getByRole("link", { name: /Llamar/i })).toBeVisible();
   });
 });
