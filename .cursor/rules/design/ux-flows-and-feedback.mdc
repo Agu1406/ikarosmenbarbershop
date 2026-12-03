@@ -13,7 +13,7 @@ Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen.
 - Reserva → Booksy (widget bajo interacción, no al cargar).
 - Llamar → `tel:` desde `CONTACT` en `data.ts`.
 - Mapa / recorrido 3D → terceros solo al pedirlos (`/cookies`).
-- Temporada: franja cerrable con `sessionStorage` (documentado en cookies); sin segundo CTA «Reservar» primario duplicado.
+- Temporada: rail, copos, eyebrow y nota productos; sin franja bajo la cabecera.
 
 ## Feedback
 

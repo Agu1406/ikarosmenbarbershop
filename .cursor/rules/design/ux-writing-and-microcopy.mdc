@@ -17,7 +17,7 @@ Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. Hechos: `CONTEXT.md
 ## Acciones
 
 - Etiquetas que digan la acción: «Reservar», «Llamar», «Cerrar».
-- Un primario obvio por contexto (cabecera/sticky; la franja de fiestas enlaza texto a Booksy, no otro botón oro).
+- Un primario obvio por contexto (cabecera/sticky).
 
 ## Errores y legales
 

@@ -20,7 +20,7 @@ Leer: `DESIGN.md`, `.cursor/rules/anti-ia-vibecoded.mdc`, `.cursor/rules/design/
 2. **Tokens:** solo CSS vars del proyecto (`--s1`…`--s8`, tinta/latón/crema o temporada).
 3. **Tipografía:** Cormorant + Manrope; un `h1`.
 4. **Movimiento:** reveal medio + temporada; `prefers-reduced-motion` oculta copos.
-5. **CTAs:** cabecera + sticky móvil según `DESIGN.md`; franja fiestas sin segundo botón Reservar primario.
+5. **CTAs:** cabecera + sticky móvil según `DESIGN.md`; temporada sin franja bajo la cabecera.
 6. **A11y:** foco visible, teclado en menú/Booksy, contraste AA, `alt` reales.
 7. **Terceros:** Maps/Booksy/YouTube solo bajo gesto (`/cookies`).
 

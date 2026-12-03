@@ -17,15 +17,10 @@ export const SITE = {
 
 /**
  * Copy de temporada (1 dic–6 ene). Sin ofertas ni cierres inventados.
- * Clave de sessionStorage solo al cerrar la franja (no es tracking).
  */
 export const SEASON_COPY = {
-  /** Franja bajo la cabecera: lead + enlace Booksy (sin segundo botón Reservar). */
-  bannerLead: "Felices fiestas · ",
-  bannerLink: "reserva con tiempo",
   heroEyebrow: "Cita para fiestas",
   productsNote: "Idea de regalo en el local",
-  dismissKey: "ikaro-season-banner-dismissed",
 } as const;
 
 export const CONTACT = {

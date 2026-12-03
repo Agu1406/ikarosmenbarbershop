@@ -15,7 +15,7 @@ Adaptado de cursor-designer (Spencer Goldade, spencergoldade.ca). Licencia orige
 
 ## UX
 
-- Estado del sistema visible (abierto/cerrado, menú, diálogo Booksy, franja de temporada).
+- Estado del sistema visible (abierto/cerrado, menú, diálogo Booksy, temporada).
 - Lenguaje y flujos del mundo real (reservar, llamar, dirección).
 - Prevención de errores y recuperación claras.
 
