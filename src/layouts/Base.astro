@@ -103,6 +103,7 @@ const structuredData = jsonLd
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
 
     {structuredData && (
       <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

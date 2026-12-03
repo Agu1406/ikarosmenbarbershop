@@ -70,9 +70,9 @@ Permitido, y nada más:
 - Scroll-spy en el menú (`aria-current`), subrayado que crece en los enlaces, precio que se resalta al pasar por una fila de la carta.
 - Todo se desactiva con `prefers-reduced-motion`. No usar GSAP, Lenis ni Three.js.
 
-## Medios provisionales
+## Medios
 
-Los vídeos de `public/media/` y su póster (`src/assets/media/hero-poster.webp`, extraído con `node scripts/extract-poster.mjs`) están marcados como provisionales en `MEDIA` de `src/lib/data.ts`. Antes de publicar: confirmar que son del local actual y que las personas que salen han dado permiso. Las fotos reales de `src/assets/photos/` tienen prioridad sobre el vídeo.
+Los vídeos de `public/media/` y su póster (`src/assets/media/hero-poster.webp`, extraído con `node scripts/extract-poster.mjs`) son del local actual; `MEDIA.provisional` en `src/lib/data.ts` está en `false` (permiso de imagen del titular confirmado). Fotos still opcionales en `src/assets/photos/` tienen prioridad sobre el vídeo.
 
 ## Accesibilidad
 

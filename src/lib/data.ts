@@ -61,20 +61,21 @@ export const ADDRESS = {
 } as const;
 
 /**
- * VERIFICAR antes de publicar: las notas cambian con el tiempo.
- * Son datos de las fichas públicas de Google y Booksy (ver CONTEXT.md).
+ * Notas de las fichas públicas (cambian con el tiempo).
+ * Última verificación en vivo: 2026-12-03 (Google Maps + Booksy 169010).
+ * No van a JSON-LD aggregateRating.
  */
 export const RATINGS = [
   {
     source: "Google",
     score: "5,0",
-    count: 141,
+    count: 144,
     url: CONTACT.googleReviews,
   },
   {
     source: "Booksy",
     score: "5,0",
-    count: 67,
+    count: 73,
     url: CONTACT.booksy,
   },
 ] as const;
@@ -239,17 +240,15 @@ export const ABOUT = {
 
 /**
  * Medios del hero y de "La barbería".
- * PROVISIONALES hasta confirmar dos cosas (poner `provisional: false` cuando estén resueltas):
- *  1. Que los vídeos son del local ACTUAL de Las Rozas (el CONTEXT.md habla de un local antiguo).
- *  2. Que las personas que salen han dado permiso para usar su imagen (RGPD y derecho a la propia imagen).
+ * Confirmado: vídeos del local actual (Severo Ochoa 8 Loc 6) y permiso de imagen del titular.
  * Se tratan como decorativos (sin alt descriptivo).
- *  - Foto real: dejar `hero.jpg` o `about.jpg` en src/assets/photos/ (tienen prioridad sobre el vídeo).
+ *  - Foto still opcional: `hero.jpg` / `about.jpg` en src/assets/photos/ (prioridad sobre el vídeo).
  *  - Otro vídeo: reemplazar los mp4 de public/media/ y regenerar el póster con
- *    `node scripts/extract-poster.mjs` (o apuntar aquí a otro archivo; null = sin vídeo).
- * Ojo con la calidad: el vídeo del hero es vertical y de 526x702, por eso en escritorio va enmarcado.
+ *    `node scripts/extract-poster.mjs` (null = sin vídeo).
+ * El vídeo del hero es vertical (526x702); en escritorio va enmarcado.
  */
 export const MEDIA = {
-  provisional: true,
+  provisional: false,
   heroVideo: "/media/hero-barber.mp4" as string | null,
   aboutVideo: "/media/about-barber.mp4" as string | null,
 } as const;
