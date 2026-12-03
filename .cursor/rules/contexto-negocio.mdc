@@ -11,6 +11,6 @@ Antes de inventar un dato, un precio, un horario o una afirmación, leer `CONTEX
 - Titular, NIF, email: `LEGAL_JSON` (hosting) o `src/data/legal.local.json` (local, fuera de git).
 - Visual: `DESIGN.md` y `design/references.dna.json`.
 - Marca: isotipo SVG en `public/favicon.svg`; proceso común, colores de **este** `DESIGN.md` (no copiar otra web).
-- CTAs móviles: bloque «CTAs móviles (estándar)» en `DESIGN.md` (Reservar + Menú en cabecera; barra Reservar/Llamar; si hay cookies, dock con CTA encima del banner).
+- CTAs móviles: bloque «CTAs móviles (estándar)» en `DESIGN.md` (5.5 rem / 32 px / 16 px; Reservar + Menú en cabecera; barra Reservar/Llamar; oculta desde 640 px; si hay cookies, dock con CTA encima del banner).
 - No reseñas, cifras ni fotos de IA presentadas como el local.
 - Medios provisionales: `MEDIA.provisional` hasta confirmar local y permisos de imagen.

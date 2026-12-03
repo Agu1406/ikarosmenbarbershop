@@ -16,15 +16,22 @@ Fuente: `IGNORAR.md`. Inspiran estructura y movimiento. No copiar código, fotos
 
 Lenis, GSAP o Three.js no se añaden salvo que se pida. El movimiento actual es el de `DESIGN.md` (nivel medio, reduced-motion).
 
+## Reglas de diseño y SEO (este repo)
+
+- UX/UI/a11y adaptadas (cursor-designer → Ikaro): `.cursor/rules/design/`
+- SEO/GEO local (Las Rozas / Madrid / barbería): `.cursor/rules/seo/`
+- Pack legal / anti-IA / arquitectura: reglas always-on en `.cursor/rules/*.mdc`
+
 ## Skills (repos públicos, sin pago)
 
-Las skills no son prompts: se instalan una vez. Empieza por Design DNA. Se apilan: Design DNA marca dirección, GSAP y Motion Design el movimiento, Three.js la profundidad, Genjutsu el pase final.
+Las skills no son prompts: se instalan una vez. En este proyecto viven en `.cursor/skills/` (Design DNA, Genjutsu, SEO/GEO). Empieza por Design DNA. Se apilan: Design DNA marca dirección, GSAP y Motion Design el movimiento, Three.js la profundidad, Genjutsu el pase final.
 
-1. Three.js (`CloudAl-X/threejs-skills`) — escenas 3D, cámara, GLTF, luces, partículas.
-2. GSAP (`greensock/gsap-skills` / `GreenSock/gsap-skills`) — timeline, ScrollTrigger, texto, React.
-3. Design DNA (`zanwei/design-dna`) — tokens de un sitio de referencia (color, tipo, layout, espacio). En Ikaro: extraer, **descartar colores y efectos**, aplicar el resto.
-4. Motion Design (`lottiefiles/motion-design-skill` / `LottieFiles/motion-design-skill`) — Lottie, SVG, keyframes, JSON o dotlottie.
-5. Genjutsu (`AThevon/genjutsu` / `Athevon/genjutsu`) — dirección creativa y pulido.
+1. Three.js (`CloudAl-X/threejs-skills`) — escenas 3D, cámara, GLTF, luces, partículas. **No instalar salvo que se pida.**
+2. GSAP (`greensock/gsap-skills` / `GreenSock/gsap-skills`) — timeline, ScrollTrigger, texto, React. **No instalar salvo que se pida.**
+3. Design DNA (`zanwei/design-dna`) — tokens de un sitio de referencia (color, tipo, layout, espacio). En Ikaro: extraer, **descartar colores y efectos**, aplicar el resto. Instalada: `.cursor/skills/design-dna/`.
+4. Motion Design (`lottiefiles/motion-design-skill` / `LottieFiles/motion-design-skill`) — Lottie, SVG, keyframes. **No instalar salvo que se pida.**
+5. Genjutsu (`AThevon/genjutsu` / `Athevon/genjutsu`) — dirección creativa y pulido. Instalada: `.cursor/skills/genjutsu/`.
+6. SEO/GEO local — `.cursor/skills/seo-geo-local/` (hechos de barbería; sin inventar ratings).
 
 ## Cinco herramientas para que parezca de 10.000 €
 

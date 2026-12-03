@@ -3,6 +3,7 @@ import "../styles/global.css";
 import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import cormorantLatin from "@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url";
 import { ADDRESS, CONTACT, HOURS, SITE } from "../lib/data";
+import { faqPageJsonLd } from "../lib/faq";
 import { SEASON_BOOT_SCRIPT } from "../lib/season";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -13,7 +14,7 @@ interface Props {
   description?: string;
   /** URL absoluta de la imagen para compartir (Open Graph). */
   ogImage?: string;
-  /** Añade datos estructurados BarberShop (solo en la home). */
+  /** Añade datos estructurados BarberShop (+ FAQPage) solo en la home. */
   jsonLd?: boolean;
   noindex?: boolean;
 }
@@ -41,9 +42,9 @@ const openingHoursSpecification = Object.entries(HOURS).flatMap(([day, slots]) =
 
 // Sin aggregateRating: Google no admite valoraciones propias en LocalBusiness
 // y las cifras viven en fichas de terceros.
-const structuredData = {
-  "@context": "https://schema.org",
+const barberShop = {
   "@type": "BarberShop",
+  "@id": `${canonical}#barbershop`,
   name: SITE.name,
   url: Astro.site?.href,
   description: SITE.description,
@@ -63,8 +64,15 @@ const structuredData = {
     longitude: ADDRESS.lng,
   },
   openingHoursSpecification,
-  sameAs: [CONTACT.booksy],
+  sameAs: [CONTACT.booksy, CONTACT.googleReviews],
 };
+
+const structuredData = jsonLd
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [barberShop, faqPageJsonLd(canonical)],
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -84,13 +92,17 @@ const structuredData = {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={SITE.locale} />
-    <meta property="og:title" content={SITE.name} />
-    <meta property="og:description" content={SITE.claim} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
     <script is:inline set:html={SEASON_BOOT_SCRIPT} />
   </head>
   <body>

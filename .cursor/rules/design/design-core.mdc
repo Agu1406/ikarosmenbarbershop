@@ -1,0 +1,44 @@
+---
+description: Núcleo UX/UI/IA/a11y always-on. Fuente de verdad visual DESIGN.md; anti-IA manda sobre patrones genéricos.
+alwaysApply: true
+---
+
+# Design Core (Ikaro)
+
+Adaptado de cursor-designer (Spencer Goldade, spencergoldade.ca). Licencia origen GPLv3. En conflicto: ley ES → `IGNORAR.md` / `DESIGN.md` / anti-IA → esta regla.
+
+## Fuentes de verdad
+
+- Visual y movimiento: `DESIGN.md`, tokens CSS en `src/styles/global.css`, DNA en `design/references.dna.json` (sin copiar colores/efectos de terceros).
+- Negocio: `CONTEXT.md`, `src/lib/data.ts`.
+- No crear `design/tokens/*` duplicados salvo que se pida.
+
+## UX
+
+- Estado del sistema visible (abierto/cerrado, menú, diálogo Booksy, franja de temporada).
+- Lenguaje y flujos del mundo real (reservar, llamar, dirección).
+- Prevención de errores y recuperación claras.
+
+## UI
+
+- Escala de espacio `--s1`…`--s8` y tipografía Cormorant + Manrope. Sin valores ad hoc.
+- Jerarquía clara: CTA primario vs secundario.
+- Responsive: CTAs móviles según bloque en `DESIGN.md`.
+
+## IA
+
+- Jerarquía poco profunda (home con anclas + legales).
+- Etiquetas estables (`/privacidad`, `/aviso-legal`, `/cookies`).
+- NAV desde `src/lib/data.ts`, no inventar secciones.
+
+## Accesibilidad
+
+- Objetivo WCAG 2.1 AA.
+- Teclado, foco visible, un `h1`, landmarks, textos de enlace claros.
+- Si estética y a11y chocan, no sacrificar a11y en silencio.
+
+## Overrides Ikaro (no negociables)
+
+- Prohibido: sombras proyectadas, glass, Inter/Geist, Lucide genérico, em dash, copy moda, orbes, bento (ver `anti-ia-vibecoded.mdc`).
+- Único degradado permitido: scrim del hero en móvil.
+- Movimiento: solo el definido en `DESIGN.md` (+ temporada); respetar `prefers-reduced-motion`.

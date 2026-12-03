@@ -1,0 +1,28 @@
+---
+description: Flujos (reserva, llamada, mapa, temporada) y feedback de estado.
+globs: src/**/*.{astro,ts}
+alwaysApply: false
+---
+
+# Flujos y feedback
+
+Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen.
+
+## Flujos de Ikaro
+
+- Reserva → Booksy (widget bajo interacción, no al cargar).
+- Llamar → `tel:` desde `CONTACT` en `data.ts`.
+- Mapa / recorrido 3D → terceros solo al pedirlos (`/cookies`).
+- Temporada: franja cerrable con `sessionStorage` (documentado en cookies); sin segundo CTA «Reservar» primario duplicado.
+
+## Feedback
+
+- Estados reales: vacío, error, carga, «aún no hay fotos».
+- Horario abierto/cerrado legible.
+- Si hay acción lenta, indicador cerca del contenido afectado (no orbes ni spinners decorativos).
+
+## Anti-patrones
+
+- Navegar o resetear sin aviso con datos a medias (relevante al retomar pedidos/cesta).
+- Toasts efímeros como único aviso de error crítico.
+- Mezclar reserva, legal y analítica en el mismo flujo/contrato.

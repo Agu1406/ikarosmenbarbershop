@@ -1,0 +1,31 @@
+---
+description: Formularios y validación (hoy pocos; útil al retomar pedidos o ARCO).
+alwaysApply: false
+---
+
+# Formularios y validación
+
+Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. Activar al tocar forms / cesta / datos personales.
+
+## Validación
+
+- Inline junto al campo para formato y obligatorios.
+- Al enviar: reglas cruzadas y negocio.
+- Conservar lo que el usuario escribió al fallar.
+
+## Mensajes
+
+- Español claro: qué falló y cómo corregirlo.
+- No códigos internos. No vaciar el formulario entero por un campo.
+
+## Legal
+
+- Minimización RGPD: solo lo necesario.
+- Consentimientos revisados; sin dark patterns.
+- Pedidos/cobros: política de reembolsos solo si hay cobros reales; no inventarla.
+
+## Anti-patrones
+
+- Requisitos ocultos hasta el error.
+- Error solo en rojo sin texto.
+- Recoger datos «por si acaso».

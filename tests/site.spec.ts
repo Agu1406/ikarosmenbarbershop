@@ -52,7 +52,7 @@ test.describe("privacidad", () => {
   });
 
   test("el calendario de Booksy solo se abre al pulsar Reservar", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/?season=off");
     await expect(page.locator("#reserva")).toHaveCount(0);
     const reservar = page.getByRole("link", { name: /Reservar/ }).first();
     await reservar.click();
@@ -60,8 +60,9 @@ test.describe("privacidad", () => {
     await expect(dialog).toBeVisible();
     const frame = page.locator("#reserva iframe");
     await expect(frame).toHaveAttribute("src", /booksy\.com\/widget\/index\.html\?id=169010/);
-    await expect(page.getByRole("button", { name: "Cerrar" })).toBeFocused();
-    await page.getByRole("button", { name: "Cerrar" }).click();
+    const cerrar = dialog.getByRole("button", { name: "Cerrar" });
+    await expect(cerrar).toBeFocused();
+    await cerrar.click();
     await expect(dialog).not.toBeVisible();
     await expect(reservar).toBeFocused();
   });
@@ -130,11 +131,24 @@ test.describe("contenido", () => {
     await page.goto("/");
     const raw = await page.locator('script[type="application/ld+json"]').textContent();
     const data = JSON.parse(raw ?? "{}");
-    expect(data["@type"]).toBe("BarberShop");
-    expect(data.address.postalCode).toBe("28232");
-    expect(data.aggregateRating).toBeUndefined();
+    const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+    const shop = graph.find((node: { "@type"?: string }) => node["@type"] === "BarberShop");
+    const faq = graph.find((node: { "@type"?: string }) => node["@type"] === "FAQPage");
+    expect(shop).toBeTruthy();
+    expect(shop.address.postalCode).toBe("28232");
+    expect(shop.aggregateRating).toBeUndefined();
     // Lunes a viernes: 2 franjas x 5 días, sábado: 2 franjas, domingo cerrado.
-    expect(data.openingHoursSpecification.length).toBe(12);
+    expect(shop.openingHoursSpecification.length).toBe(12);
+    expect(faq?.mainEntity?.length).toBeGreaterThan(3);
+  });
+
+  test("llms.txt expone hechos del negocio", async ({ request }) => {
+    const res = await request.get("/llms.txt");
+    expect(res.ok()).toBeTruthy();
+    const text = await res.text();
+    expect(text).toContain("Ikaro Men's Barber");
+    expect(text).toContain("28232");
+    expect(text).toContain("Las Rozas");
   });
 
   test("el estado abierto/cerrado se calcula en hora de Madrid", async ({ page }) => {

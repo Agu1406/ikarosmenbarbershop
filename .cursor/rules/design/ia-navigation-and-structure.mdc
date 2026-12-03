@@ -1,0 +1,28 @@
+---
+description: Navegación e IA de la landing (anclas + páginas legales estables).
+globs: src/**/*.{astro,ts}
+alwaysApply: false
+---
+
+# IA y navegación
+
+Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. NAV: `src/lib/data.ts`.
+
+## Estructura actual
+
+- Home con anclas: servicios, recorrido, productos, sobre-nosotros, opiniones, contacto (y las que estén en `NAV`).
+- Legales: `/privacidad`, `/aviso-legal`, `/cookies` — URLs estables; si se mueven, redirección.
+- 404 con `noindex`.
+
+## Reglas
+
+- No añadir top-level sin necesidad real (YAGNI).
+- Misma etiqueta en nav, heading y CTA cuando sea el mismo destino.
+- Indicador «estás aquí» (`aria-current`) donde ya exista scroll-spy.
+- Profundidad baja: no forzar árbol tipo app SaaS.
+
+## Anti-patrones
+
+- Renombrar legales por moda.
+- Enterrar Reservar / Llamar varios clics.
+- Secciones fantasma sin contenido real.

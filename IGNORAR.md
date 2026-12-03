@@ -255,3 +255,15 @@ Por favor, úsalas cuando ayuden, sin inflar el proyecto:
 ## Contexto
 
 Por favor, lee el contexto del negocio **antes** de diseñar o de ver referencias en vídeo. Si el proyecto tiene `CONTEXT.md`, ábrelo y úsalo como fuente de verdad. No inventes lo que no esté ahí.
+
+---
+
+## Reglas Cursor de este repo (además de este archivo)
+
+El pack legal / SOLID / anti-IA / inspiración ya está en `.cursor/rules/*.mdc`. Además:
+
+- Diseño UX/UI/a11y adaptado (origen cursor-designer, GPLv3; gana `DESIGN.md` y anti-IA): `.cursor/rules/design/`
+- SEO y GEO para barbería en Las Rozas / Madrid: `.cursor/rules/seo/`
+- Skills instaladas en proyecto: `.cursor/skills/` (Design DNA, Genjutsu, SEO/GEO local)
+
+No copies colecciones enteras de reglas ajenas. No añadas Three.js, GSAP ni Lottie salvo petición.

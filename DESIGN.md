@@ -40,10 +40,10 @@ Ritmo de fondos: hero azul, carta en crema, barbería azul, José y opiniones en
 
 ## CTAs móviles (estándar)
 
-Patrón compartido entre webs (copiar-pegar esta sección). Aquí el primario es **Reservar** (Booksy) y el secundario **Llamar**.
+Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el primario es **Reservar** (Booksy) y el secundario **Llamar**.
 
 1. Cabecera móvil: CTA primario + botón texto «Menú» (borde, 44 px; no icono ☰). El drawer solo lista enlaces; no duplica los CTAs.
-2. Barra inferior 50/50 (`.sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta en escritorio.
+2. Barra inferior 50/50 (`.sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta desde **640 px**. Altura de barra ~**104 px**, botones en columna con icono Phosphor **32 px** (`calendar-blank` / `phone`) + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Colores de **esta** paleta (`.btn-primary` / `.btn`).
 3. Si hay banner de cookies: ambos viven en un `.bottom-dock` en columna. La barra CTA queda **por encima del banner en el eje vertical** (no solapada por z-index). Al aceptar o rechazar cookies, el banner sale del flujo (`display: none`) y el CTA baja al borde inferior. Altura del dock → `--bottom-dock-h` para el `padding-bottom` del body.
 4. Sin FABs circulares. Reservar / `tel:` usable sin depender de un FAB.
 

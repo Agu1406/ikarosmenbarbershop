@@ -1,0 +1,33 @@
+---
+description: Qué no debe hacer el agente al diseñar o maquetar en este repo (libs, tokens, a11y).
+alwaysApply: true
+---
+
+# Restricciones de comportamiento (diseño)
+
+Adaptado de cursor-designer (Spencer Goldade, spencergoldade.ca). GPLv3 origen. Gana `DESIGN.md` / anti-IA.
+
+## No hacer
+
+- No instalar ni asumir UI kits (Tailwind, MUI, shadcn, Bootstrap, Chakra) salvo petición explícita.
+- No inventar sistemas de tokens ni nombres nuevos: leer `DESIGN.md` y CSS variables existentes.
+- No auto-generar degradados, sombras genéricas ni paletas al azar.
+- No saltarse accesibilidad para ir más rápido.
+- No copiar paleta, fotos ni efectos de webs de inspiración ni del DNA de terceros (en Ikaro se descartan colores y efectos).
+
+## Cómo usar la documentación
+
+Antes de proponer visual, IA o copy, leer:
+
+- `DESIGN.md`
+- `design/references.dna.json` (estructura/ritmo; no colores ajenos)
+- `CONTEXT.md` / `src/lib/data.ts` para hechos
+- Legales en `src/pages/privacidad.astro`, `aviso-legal`, `cookies`
+
+Si falta un dato de negocio o legal, fallar en voz alta; no inventar.
+
+## Alcance de reglas
+
+- Always-on: núcleo Ikaro + este archivo + `design/design-core.mdc`.
+- Detalle UI: `.cursor/rules/design/*` con globs Astro/CSS.
+- SEO local: `.cursor/rules/seo/*`.

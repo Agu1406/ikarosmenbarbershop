@@ -1,0 +1,32 @@
+---
+description: A11y en componentes Astro (teclado, foco, semántica, contraste).
+globs: src/**/*.{astro,css,ts}
+alwaysApply: false
+---
+
+# Accesibilidad frontend
+
+Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. Tests: `tests/` + axe.
+
+## Objetivo
+
+WCAG 2.1 AA. Un `h1` por página. Landmarks: header, main, footer, nav.
+
+## Interacción
+
+- Botones para acciones, enlaces para navegación.
+- Diálogo Booksy: foco al abrir, Escape, restaurar foco (ver `Header` / scripts existentes).
+- Menú móvil: `aria-expanded`, trap de Tab, Escape.
+- Imágenes informativas con `alt` real; decorativas ignoradas por AT.
+- Foco visible; no quitar outline sin alternativa.
+
+## Color
+
+- Contraste AA con la paleta tinta/latón/crema (o temporada pino/oro).
+- No comunicar estado solo con color.
+
+## Anti-patrones
+
+- Componentes solo ratón.
+- ARIA para parchear lo que un elemento nativo resuelve.
+- Textos de enlace «aquí» / «click».

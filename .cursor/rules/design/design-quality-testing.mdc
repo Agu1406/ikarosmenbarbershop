@@ -1,0 +1,39 @@
+---
+description: Checklist de QA diseño/UX/a11y antes de publicar. Usar con Playwright/axe.
+alwaysApply: false
+---
+
+# QA de diseño (Ikaro)
+
+Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. Tests: `npx playwright test`, axe en `tests/`.
+
+## Flujos
+
+- ¿Se reserva (Booksy), llama y encuentra dirección/horario sin confusión?
+- ¿Temporada (`?season=navidad`) no rompe layout ni duplica CTAs?
+- ¿Menú y diálogo son usables con teclado?
+
+## Visual e IA
+
+- ¿Respeta `DESIGN.md` y anti-IA (sin sombras, glass, Inter, em dash)?
+- ¿Espaciado solo `--s1`…`--s8`?
+- ¿Un `h1`? ¿NAV coherente con headings?
+
+## A11y
+
+- Teclado completo, foco visible, contraste AA.
+- `alt` reales; terceros lazy bajo gesto.
+
+## Contenido
+
+- Datos de `data.ts` / `CONTEXT.md`; sin afirmaciones inventadas.
+- Legales enlazados y al día.
+
+## Reglas `.mdc`
+
+- Propósito único, frontmatter con `description` y `alwaysApply` o `globs`.
+- Referenciar `DESIGN.md` / `data.ts`, no inventar tokens.
+
+## Anti-patrones
+
+- Dar por hecho el diseño si los tests funcionales pasan pero a11y o anti-IA fallan.

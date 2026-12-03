@@ -1,0 +1,40 @@
+---
+description: SEO on-page y GEO/AEO para barbería local Las Rozas / Madrid. Sin inventar reseñas ni ratings.
+globs: src/**/*.{astro,ts}
+alwaysApply: false
+---
+
+# SEO y GEO — Ikaro Men's Barber
+
+Intención: quien busca barbería / corte de caballero / barba en **Las Rozas** o **Madrid** encuentra datos reales y citables. No aplica SEO de “clases” ni keywords ajenas.
+
+## Fuentes
+
+- NAP, horarios, teléfono, Booksy, coords: `src/lib/data.ts` / `CONTEXT.md`.
+- Schema home: `BarberShop` en `Base.astro`. **Prohibido** `aggregateRating` casero.
+- Sitemap: `@astrojs/sitemap`. Robots: `src/pages/robots.txt.ts`.
+
+## On-page
+
+- Un `h1` (marca). Title/description alineados con la página (no OG genérico si la página tiene props propias).
+- Canonical, `lang="es"`, Open Graph coherente con title/description de la página.
+- FAQ útiles y citables; precios e IVA como en datos.
+- `alt` descriptivos; sin keyword stuffing.
+
+## GEO / AEO
+
+- Bloques claros (dirección, horario, cómo reservar, precios) que un modelo pueda citar.
+- NAP idéntico en body, schema y pie.
+- Valorar `llms.txt` en público con hechos del negocio (sin secretos ni legales inventados).
+- Schema extra solo con base real: p. ej. `FAQPage` desde FAQ existentes; no fingir `WebSite` search box.
+
+## Local
+
+- Mencionar Las Rozas de Madrid / Severo Ochoa donde aporte (title, description, contacto), sin spam.
+- `sameAs` solo fichas reales (Booksy). No inventar Google Business URL si no está en datos.
+
+## Anti-patrones
+
+- Reseñas, notas o “campeón” sin respaldo en `CONTEXT.md`.
+- Keywords meta obsoletas, hreflang inventado, blog vacío por relleno.
+- Landing SEO duplicada sin contenido diferenciado.

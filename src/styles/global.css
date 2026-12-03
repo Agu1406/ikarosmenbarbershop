@@ -1358,42 +1358,46 @@ address {
   border-top: 1px solid var(--line);
 }
 
-/* ---------- CTA fijo en móvil ---------- */
+/* ---------- CTA fijo en móvil (estándar ~104 px) ---------- */
 .sticky-cta {
   position: fixed;
   inset: auto 0 0 0;
   z-index: 40;
-  display: grid;
+  display: none;
   grid-template-columns: 1fr 1fr;
-  gap: var(--s2);
-  padding: var(--s2) var(--gutter) calc(var(--s2) + env(safe-area-inset-bottom));
+  gap: 0.375rem;
+  padding: 0.5rem;
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
   background: var(--ink-soft);
-  transform: translateY(110%);
-  visibility: hidden;
-  transition: transform 0.25s, visibility 0.25s;
 }
 .sticky-cta[data-visible="true"] {
-  transform: none;
-  visibility: visible;
+  display: grid;
 }
-.sticky-cta .btn {
-  min-height: 3rem;
+.sticky-cta .sticky-cta-btn {
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 5.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
-@media (min-width: 56rem) {
-  .sticky-cta {
+.sticky-cta .sticky-cta-icon {
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .sticky-cta,
+  .sticky-cta[data-visible="true"] {
     display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sticky-cta {
-    transition: none;
-  }
-}
 body.has-sticky {
-  padding-bottom: 4.5rem;
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
 }
-@media (min-width: 56rem) {
+@media (min-width: 640px) {
   body.has-sticky {
     padding-bottom: 0;
   }

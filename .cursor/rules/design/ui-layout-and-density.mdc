@@ -1,0 +1,32 @@
+---
+description: Layout, densidad y responsive con la escala --s1…--s8 y CTAs móviles de DESIGN.md.
+globs: src/**/*.{astro,css}
+alwaysApply: false
+---
+
+# Layout y densidad (Astro)
+
+Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. Escala y CTAs: `DESIGN.md`.
+
+## Principios
+
+- Composición simple (stack/grid) frente a wrappers anidados sin sentido.
+- Contenido principal primero en el DOM.
+- Ritmo vertical: más espacio entre secciones que entre ítems de una lista.
+
+## Espaciado
+
+- Solo `--s1`…`--s8` y `--gutter` del proyecto. Sin px sueltos salvo casos ya documentados (p. ej. CTAs móviles 5.5 rem / 32 px / 16 px).
+- Evitar UI apelmazada o vacíos absurdos.
+
+## Responsive
+
+- Narrow / medium / wide según breakpoints existentes (`640px` sticky, etc.).
+- Sin scroll horizontal; CTAs fijos según bloque «CTAs móviles» en `DESIGN.md`.
+- Hero: un composition, full-bleed; no meter cards ni chips en el primer viewport.
+
+## Anti-patrones
+
+- Tres tarjetas/cajas con icono en fila, bento, franja de color a la izquierda.
+- Márgenes mágicos en vez de flex/grid.
+- Radio blando o sombras para “dar profundidad”.

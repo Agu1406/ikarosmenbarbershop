@@ -1,0 +1,31 @@
+---
+description: Copy y microcopy en español; sin em dash ni jerga de moda.
+globs: src/**/*.{astro,ts}
+alwaysApply: false
+---
+
+# Escritura UX (Ikaro)
+
+Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. Hechos: `CONTEXT.md` / `data.ts`.
+
+## Voz
+
+- Claro, directo, de barbería (no startup).
+- Activo y presente. Español de España.
+- Sin em dash (—). Sin «no es X, es Y». Sin emojis en titulares.
+
+## Acciones
+
+- Etiquetas que digan la acción: «Reservar», «Llamar», «Cerrar».
+- Un primario obvio por contexto (cabecera/sticky; la franja de fiestas enlaza texto a Booksy, no otro botón oro).
+
+## Errores y legales
+
+- Qué pasó + qué puede hacer el usuario.
+- No inventar reseñas, premios, IVA, cierres ni ofertas.
+
+## Anti-patrones
+
+- «Error occurred», «Submit», «Click here».
+- Cambiar el nombre del mismo concepto en nav, H2 y botón.
+- Copy genérico de plantilla.
