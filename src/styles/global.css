@@ -437,29 +437,36 @@ h3 {
   color: var(--brass);
 }
 
-/* Móviles estrechos (360 a 390 px): la cabecera debe caber sin desbordar */
+/* Móviles estrechos: cabecera (marca + Reservar + Menú) sin scroll horizontal */
 @media (max-width: 30rem) {
   .site-header .wrap {
     gap: var(--s2);
+    min-width: 0;
   }
   .brand {
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
+    min-width: 0;
+  }
+  :root[data-season="navidad"] .season-mark {
+    margin-right: var(--s1);
   }
   .header-actions {
     gap: var(--s1);
+    flex-shrink: 0;
   }
   .header-actions .btn {
-    padding-inline: 0.75rem;
-    font-size: 0.875rem;
+    padding-inline: 0.625rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.02em;
   }
   .menu-toggle {
-    padding-inline: 0.75rem;
+    padding-inline: 0.625rem;
+    font-size: 0.8125rem;
   }
 }
 
-@media (max-width: 22.4rem) {
-  /* Menos de 360 px: el Reservar de la cabecera sobra (hero y barra fija ya lo ofrecen) */
+@media (max-width: 22.5rem) {
+  /* ≤360 px de viewport: el wrap útil es ~320; Reservar queda en hero/sticky */
   .header-actions .btn-primary {
     display: none;
   }
@@ -918,10 +925,13 @@ h3 {
   display: flex;
   align-items: baseline;
   gap: var(--s2);
+  min-width: 0;
 }
 .menu-name {
   font-weight: 700;
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .menu-leader {
   flex: 1;
@@ -932,7 +942,18 @@ h3 {
 .menu-price {
   margin: 0;
   font-weight: 800;
+  flex: none;
   white-space: nowrap;
+}
+@media (max-width: 22.5rem) {
+  .menu-product {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: var(--s2);
+  }
+  .packshot {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
 }
 .menu-meta {
   margin-top: var(--s1);

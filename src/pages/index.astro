@@ -12,14 +12,14 @@ import Faq from "../components/Faq.astro";
 import Products from "../components/Products.astro";
 import Contact from "../components/Contact.astro";
 import StickyCta from "../components/StickyCta.astro";
+import heroPoster from "../assets/media/hero-poster.webp";
 import { getPhoto } from "../lib/photos";
 
-// Imagen para compartir: la foto del hero si existe (1200x630).
+// Imagen para compartir: foto real del hero si existe; si no, póster del vídeo (1200x630).
 const hero = getPhoto("hero");
-const og = hero
-  ? await getImage({ src: hero, width: 1200, height: 630, format: "jpg", fit: "cover" })
-  : undefined;
-const ogImage = og ? new URL(og.src, Astro.site).href : undefined;
+const ogSource = hero ?? heroPoster;
+const og = await getImage({ src: ogSource, width: 1200, height: 630, format: "jpg", fit: "cover" });
+const ogImage = new URL(og.src, Astro.site).href;
 ---
 
 <Base ogImage={ogImage} jsonLd>

@@ -13,7 +13,6 @@ import pastaMateMovil from "../assets/stmnt/pasta-mate-movil.jpg";
 import coleccion from "../assets/stmnt/coleccion.jpg";
 import coleccionMovil from "../assets/stmnt/coleccion-movil.jpg";
 import { ADDRESS, CONTACT, PHOTO_ALT, SEASON_COPY, STMNT } from "../lib/data";
-import ExtLink from "./ExtLink.astro";
 import Icon from "./Icon.astro";
 import ProductShot from "./ProductShot.astro";
 
@@ -71,7 +70,7 @@ const lead: Record<string, { wide: ImageMetadata; tall: ImageMetadata; alt: stri
       <p class="muted season-only">{SEASON_COPY.productsNote}</p>
     </div>
     <div class="cta-row" data-reveal>
-      <ExtLink href={CONTACT.whatsapp} class="btn btn-primary">Consultar por WhatsApp</ExtLink>
+      <a href={CONTACT.phoneHref} class="btn btn-primary">Llamar</a>
       <a href="/#contacto" class="btn">Dirección y horario</a>
     </div>
 
@@ -155,8 +154,8 @@ const lead: Record<string, { wide: ImageMetadata; tall: ImageMetadata; alt: stri
 
     <div class="menu-foot">
       <p class="muted">
-        {ADDRESS.street}, {ADDRESS.city}. Si quieres uno, pregunta en el sillón o por WhatsApp.
-        Se paga en la barbería.
+        {ADDRESS.street}, {ADDRESS.city}. Si quieres uno, pregunta en el sillón o llama al{" "}
+        <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>. Se paga en la barbería.
       </p>
     </div>
   </div>

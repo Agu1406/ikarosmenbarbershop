@@ -27,7 +27,11 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+/** `build.format: file` genera `/index.html`; el canonical público no debe llevar ese sufijo. */
+const canonicalPath = Astro.url.pathname
+  .replace(/\/index\.html$/i, "/")
+  .replace(/\.html$/i, "");
+const canonical = new URL(canonicalPath || "/", Astro.site).href;
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const pad = (n: number) => String(n).padStart(2, "0");
