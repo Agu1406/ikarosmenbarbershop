@@ -6,24 +6,32 @@ import { getFaqItems } from "../lib/faq";
 export const GET: APIRoute = ({ site }) => {
   const origin = site?.href?.replace(/\/$/, "") ?? "https://ikaromenbarbershop.es";
   const hours = HOURS_DISPLAY.map((h) => `- ${h.days}: ${h.hours}`).join("\n");
+
+  // Lighthouse (navegación agéntica) solo cuenta enlaces Markdown [texto](url).
+  const linkify = (text: string) =>
+    text
+      .replaceAll(CONTACT.booksy, `[Booksy](${CONTACT.booksy})`)
+      .replaceAll(ADDRESS.mapsLink, `[Google Maps](${ADDRESS.mapsLink})`);
+
   const faq = getFaqItems()
-    .map((item) => `Q: ${item.question}\nA: ${item.answer}`)
+    .map((item) => `### ${item.question}\n\n${linkify(item.answer)}`)
     .join("\n\n");
 
   const body = `# ${SITE.name}
 
 > ${SITE.tagline}. ${SITE.claim}
 
-Sitio: ${origin}
+Sitio: [${origin}](${origin}/)
 Tipo: barbería de caballeros (sin tienda online; productos ${STMNT.brand} en el local)
 
 ## Contacto (NAP)
 
 - Nombre: ${SITE.name}
 - Dirección: ${ADDRESS.street}, ${ADDRESS.postalCode} ${ADDRESS.city}, ${ADDRESS.region}, España
-- Teléfono: ${CONTACT.phoneDisplay} (${CONTACT.phoneE164})
-- Reserva: Booksy ${CONTACT.booksy}
-- Mapa: ${ADDRESS.mapsLink}
+- Teléfono: [${CONTACT.phoneDisplay}](${CONTACT.phoneHref}) (${CONTACT.phoneE164})
+- Reserva: [Booksy](${CONTACT.booksy})
+- Mapa: [Google Maps](${ADDRESS.mapsLink})
+- Recorrido 3D: [Flow4D](${ADDRESS.tourLink})
 
 ## Horario
 
@@ -31,10 +39,10 @@ ${hours}
 
 ## Páginas
 
-- Inicio: ${origin}/
-- Aviso legal: ${origin}/aviso-legal
-- Privacidad: ${origin}/privacidad
-- Cookies: ${origin}/cookies
+- [Inicio](${origin}/)
+- [Aviso legal](${origin}/aviso-legal)
+- [Privacidad](${origin}/privacidad)
+- [Cookies](${origin}/cookies)
 
 ## FAQ
 
@@ -49,7 +57,7 @@ ${faq}
 
   return new Response(body, {
     headers: {
-      "Content-Type": "text/plain; charset=utf-8",
+      "Content-Type": "text/markdown; charset=utf-8",
       "Cache-Control": "public, max-age=3600",
     },
   });

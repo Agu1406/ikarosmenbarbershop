@@ -134,10 +134,14 @@ test.describe("contenido", () => {
   test("llms.txt expone hechos del negocio", async ({ request }) => {
     const res = await request.get("/llms.txt");
     expect(res.ok()).toBeTruthy();
+    // Astro/preview puede servir .txt como text/plain; el cuerpo sigue siendo Markdown.
+    expect(res.headers()["content-type"]).toMatch(/text\/(markdown|plain)/);
     const text = await res.text();
-    expect(text).toContain("Ikaro Men's Barber");
+    expect(text).toMatch(/^# Ikaro Men's Barber/m);
     expect(text).toContain("28232");
     expect(text).toContain("Las Rozas");
+    // Lighthouse exige al menos un enlace Markdown [texto](url).
+    expect(text).toMatch(/\[[^\]]+\]\(https:\/\/[^)]+\)/);
   });
 
   test("el estado abierto/cerrado se calcula en hora de Madrid", async ({ page }) => {
