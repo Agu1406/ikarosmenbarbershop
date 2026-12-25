@@ -16,6 +16,7 @@ Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. Tests: `npx playwri
 ## Visual e IA
 
 - ¿Respeta `DESIGN.md` y anti-IA (sin sombras, glass, Inter, em dash)?
+- ¿Pasa la tabla de-slop adaptado de `DESIGN.md` (sin badge sobre el `h1`, sin cursiva, precios visibles, reseñas reales, sin cards gemelas)?
 - ¿Espaciado solo `--s1`…`--s8`?
 - ¿Un `h1`? ¿NAV coherente con headings?
 

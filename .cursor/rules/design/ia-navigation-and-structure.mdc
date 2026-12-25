@@ -11,6 +11,7 @@ Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. NAV: `src/lib/data.
 ## Estructura actual
 
 - Home con anclas: servicios, recorrido, productos, sobre-nosotros, opiniones, contacto (y las que estén en `NAV`).
+- El menú es `NAV` real. No reducirlo a 3 enlaces por moda de landing.
 - Legales: `/privacidad`, `/aviso-legal`, `/cookies` — URLs estables; si se mueven, redirección.
 - 404 con `noindex`.
 

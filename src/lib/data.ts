@@ -57,20 +57,20 @@ export const ADDRESS = {
 
 /**
  * Notas de las fichas públicas (cambian con el tiempo).
- * Última verificación en vivo: 2026-12-03 (Google Maps + Booksy 169010).
+ * Última verificación en vivo: 2026-12-25 (Google Maps + Booksy 169010).
  * No van a JSON-LD aggregateRating.
  */
 export const RATINGS = [
   {
     source: "Google",
     score: "5,0",
-    count: 144,
+    count: 150,
     url: CONTACT.googleReviews,
   },
   {
     source: "Booksy",
     score: "5,0",
-    count: 73,
+    count: 85,
     url: CONTACT.booksy,
   },
 ] as const;

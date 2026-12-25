@@ -615,6 +615,12 @@ h3 {
   gap: var(--s4);
   max-width: 46rem;
 }
+.hero-place {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream);
+}
 .hero h1 {
   font-size: clamp(3.75rem, 13vw, 9.5rem);
   line-height: 0.95;

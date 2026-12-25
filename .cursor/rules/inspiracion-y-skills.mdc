@@ -21,6 +21,7 @@ Lenis, GSAP o Three.js no se añaden salvo que se pida. El movimiento actual es 
 - UX/UI/a11y adaptadas (cursor-designer → Ikaro): `.cursor/rules/design/`
 - SEO/GEO local (Las Rozas / Madrid / barbería): `.cursor/rules/seo/`
 - Pack legal / anti-IA / arquitectura: reglas always-on en `.cursor/rules/*.mdc`
+- De-slop vive en `DESIGN.md` (sección adaptada) + anti-IA. No copiar al pie de la letra consejos de landing (3 enlaces, un botón, quitar crema).
 
 ## Skills (repos públicos, sin pago)
 

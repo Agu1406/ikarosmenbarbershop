@@ -28,7 +28,7 @@ Ritmo de fondos: hero azul, carta en crema, barbería azul, José y opiniones en
 
 ## Composición
 
-- Hero con el nombre de la marca dominando. Móvil: medio a sangre. Escritorio: texto a la izquierda y la imagen o vídeo a la derecha, a altura completa y pegado al borde (ancho máximo 44vw para no ampliar demasiado un vídeo de 526x702).
+- Hero con el nombre de la marca dominando. Móvil: medio a sangre. El copy va centrado en vertical dentro del hero; no se ancla al borde inferior. Escritorio: texto a la izquierda y la imagen o vídeo a la derecha, a altura completa y pegado al borde (ancho máximo 44vw para no ampliar demasiado un vídeo de 526x702).
 - CTA principal con flecha diagonal. Titulares de sección de hasta 4,5rem. Filete de 2,5rem antes del sobretítulo.
 - Preguntas frecuentes (`Faq.astro`): las respuestas salen de `data.ts`, no se escriben precios a mano.
 - Productos STMNT: carta en `#productos` (venta solo en el local). Datos en `src/data/stmnt.json` (se regenera con `node scripts/import-stmnt.mjs`). Cada grupo lleva la foto de campaña que le corresponde, a ancho de sección. Las caras son de la campaña de STMNT, no del equipo de Ikaro. El inglés de campaña se sustituye con `node scripts/stmnt-banners.mjs` (versión ancha y versión alta para móvil, para que el texto no se encoja). Paleta de Ikaro, no la de STMNT.
@@ -56,6 +56,30 @@ El perfil medido de Premium Barbershop, Heritage, Barber & Co y Louivver está e
 Degradados decorativos (también en texto), glassmorphism, sombras difusas, emojis, iconos genéricos en cajas, bento, badges sobre el titular, haz de luz que sigue al cursor, orbes, rejillas de puntos, destellos, grano sobre degradado, guiones largos en el copy, fórmulas "no es X, es Y", reseñas o cifras inventadas, imágenes generadas por IA presentadas como el local.
 
 Excepción acordada: el único degradado permitido es la capa de legibilidad del hero en móvil (`.hero-scrim`), que es funcional.
+
+## De-slop (adaptado)
+
+Consejos de «quitar slop» de landing genérica, traducidos a esta barbería. Donde choquen con paleta, CTAs móviles, SEO local o a11y, gana este `DESIGN.md`.
+
+| Consejo | En Ikaro |
+|---|---|
+| 1 Sin etiqueta diminuta | Nada de badge o pill IA sobre el `h1`. Los eyebrows de sección (filete + kicker) se quedan. En el hero, la ubicación va en frase normal (`.hero-place`), no en mayúsculas rastreadas. El sobretítulo de temporada sí puede usar eyebrow. |
+| 2 Sin cursiva | Cormorant sin itálica. |
+| 3 Fuente de marca | Cormorant Garamond + Manrope. |
+| 4 Decir qué se hace | Cortes, barba, Las Rozas. Sin jerga de startup. |
+| 5 Más grande | El `h1` del hero ya domina. No inflar más sin mirar el viewport. |
+| 6 Nada de beige SaaS | `--cream` es la carta de marca, no un fondo plantilla. |
+| 7 Una foto grande | Hero a sangre: vídeo o póster del local. |
+| 8 Un botón que dice la acción | Primario: reservar (Booksy). Secundario Llamar y barra móvil se quedan. |
+| 9 Tres enlaces | No. El menú es `NAV` (servicios, local, contacto). |
+| 10 El nombre | `h1` Ikaro Men's Barber. |
+| 11 Sin cifras inventadas | `RATINGS` solo de fichas reales. Sin `aggregateRating`. |
+| 12 Romper tarjetas gemelas | Carta de servicios, citas de opinión, lista STMNT. |
+| 13 Precios delante | Sección Servicios, IVA incluido. |
+| 14 Cortar relleno | Frases cortas. No recortar FAQ ni legales citables. |
+| 15 Reseñas reales | `REVIEWS` copiadas de Google y Booksy. No editar el texto original. |
+
+No aplicar literal: menú a 3 enlaces, un solo CTA, cambiar la crema, ni recortar la carta de precios.
 
 ## Temporada de fiestas
 

@@ -5,7 +5,7 @@ alwaysApply: true
 
 # No parece hecho con IA
 
-No usar estos patrones. Fuente: `IGNORAR.md`. La paleta, las fuentes y el movimiento permitidos están en `DESIGN.md`.
+No usar estos patrones. Fuente: `IGNORAR.md`. La paleta, las fuentes y el movimiento permitidos están en `DESIGN.md`. De-slop adaptado (15 consejos de landing): tabla en `DESIGN.md`. No aplicar literal menú a 3 enlaces, un solo CTA ni quitar `--cream`.
 
 Excepción de este repo: el único degradado permitido es el scrim de legibilidad del hero en móvil.
 
@@ -17,7 +17,7 @@ Excepción de este repo: el único degradado permitido es el scrim de legibilida
 6. Tarjetas con glassmorphism.
 7. Modo oscuro de bajo contraste.
 8. Tres cajas con icono en fila.
-9. Badge encima del titular.
+9. Badge, pill o kicker decorativo encima del titular (el eyebrow de sección con filete no es un badge).
 10. Iconos Lucide en todas partes (aquí: Phosphor inline en el build, 4 iconos de grupo).
 11. shadcn/UI sin tocar.
 12. Fade-in al hacer scroll (aquí solo el reveal medio ya definido, con reduced-motion).
@@ -25,7 +25,7 @@ Excepción de este repo: el único degradado permitido es el scrim de legibilida
 14. Espaciado inconsistente (solo la escala `--s1` a `--s8`).
 15. Guiones largos (em dash) en todas partes.
 16. Copy genérico de palabras de moda.
-17. Acentos en serif cursiva.
+17. Acentos en serif cursiva. Sin `font-style: italic` en la web.
 18. Haz de luz que sigue al cursor.
 19. Space Grotesk + Instrument Serif (aquí: Cormorant Garamond + Manrope).
 20. Grano sobre un degradado.
@@ -40,7 +40,7 @@ Excepción de este repo: el único degradado permitido es el scrim de legibilida
 29. Guiones largos (em dash).
 30. Inter / Geist / Space Grotesk.
 31. Franja de color a la izquierda.
-32. Testimonios falsos.
+32. Testimonios falsos. Reseñas solo de `REVIEWS` (Google/Booksy), sin reescribir.
 33. Rejillas bento.
 34. Ventana de terminal.
 35. «No es X, es Y».
@@ -59,3 +59,5 @@ Excepción de este repo: el único degradado permitido es el scrim de legibilida
 48. Animaciones al pasar el cursor (solo las ya definidas: subrayado, precio, flecha 2 px).
 49. Colores neón.
 50. Colores pastel básicos.
+
+De-slop extra: sin stats inventadas; precios visibles en la carta; nombre de la marca en el `h1`; CTA primario que diga reservar; no tres tarjetas idénticas.

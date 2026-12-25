@@ -12,12 +12,15 @@ Adaptado de cursor-designer (Spencer Goldade). GPLv3 origen. Hechos: `CONTEXT.md
 
 - Claro, directo, de barbería (no startup).
 - Activo y presente. Español de España.
+- Decir qué se hace: cortes, barba, Las Rozas. Sin jerga.
 - Sin em dash (—). Sin «no es X, es Y». Sin emojis en titulares.
+- Quitar relleno; no recortar FAQ, precios, horario ni legales citables.
+- Tabla de-slop adaptado: `DESIGN.md`.
 
 ## Acciones
 
-- Etiquetas que digan la acción: «Reservar», «Llamar», «Cerrar».
-- Un primario obvio por contexto (cabecera/sticky).
+- Etiquetas que digan la acción: «Reservar» / «Reservar cita», «Llamar», «Cerrar».
+- Un primario obvio por contexto (cabecera/sticky). El secundario Llamar se queda.
 
 ## Errores y legales
 
